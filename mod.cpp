@@ -1,4 +1,4 @@
-name = "H-60 pack - Stable Version";
+name = "H-60 pack - Peña Version";
 picture = "logo_vtx_ca.paa";
 actionName = "Guide";
 action = "https://uh-60m.gitbook.io/workspace/guides/getting-started";
