@@ -50,3 +50,4 @@ vtx_uh60_flir_isCopilotInGunnerView = false;
 vtx_uh60_flir_lastSyncTimePilotCamera = 0;
 vtx_uh60_flir_lastSyncTimeAnimation = 0;
 vtx_uh60_flir_pipEffect = [0];
+vtx_uh60_flir_lastOutOfViewDir = nil; // fnc_perFrame: pilot-camera aim while out of the pilot's fullscreen
