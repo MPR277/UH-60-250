@@ -1,0 +1,126 @@
+/* ----------------------------------------------------------------------------
+Function: bmkhs_fnc_simpleRotorVariables
+
+Description:
+    Loads the simple rotor configuration and initialises rotor state.
+
+    Each rotor becomes one hashmap keyed by the config's own property names, so
+    adding a knob to the config means naming it in the field list below and
+    nothing else - no positional argument to keep in sync, and no second copy of
+    the name to go stale.
+
+Parameters:
+    _heli   - The helicopter to get information from [Unit].
+    _config - The aircraft's HeliSim config [Config].
+
+Returns:
+    ...
+
+Examples:
+    ...
+
+Author:
+    BradMick
+---------------------------------------------------------------------------- */
+#include "\bmkhs_helisim\functions\core\core.hpp"
+#include "\bmkhs_helisim\functions\rotor\rotor.hpp"
+
+params ["_heli", "_config"];
+
+//Fields read straight off the rotor's class. The key a reader asks for IS the config
+//property name, so grepping a knob finds the config, this list and every use of it.
+private _numFields = [
+     "numBlades"
+   , "mastLength"
+   , "gearRatio"
+   , "torqueTau"
+   , "bladeRadius"
+   , "bladeChord"
+   , "bladeMass"
+   , "pitchFlapMin"
+   , "pitchFlapMid"
+   , "pitchFlapMax"
+   , "rollFlapMin"
+   ,  "rollFlapMid"
+   ,  "rollFlapMax"
+   , "coneAngle"
+   , "rollLiftCoef"
+   , "pitchLiftCoef"
+   , "gndEffValue"
+   , "reacTqScalar"
+   , "autoTorque"
+   , "tandemPitchLiftCoef"
+   , "tandemYawLiftCoef"
+   , "lctTime"
+];
+private _arrFields   = ["pivot", "rotation", "controlMap"];
+private _gridFields  = ["liftCoefTable", "dragCoefTable"];
+
+private _numSimpleRotors = getNumber (_config >> "numSimpleRotors");
+private _rotors          = [];
+
+for "_i" from 1 to _numSimpleRotors do {
+    private _r = (_config >> "SimpleRotors") >> format ["SimpleRotor%1%2", ["0", ""] select (_i > 9), _i];
+
+    //Hashmap, not a positional array: adding or removing a field cannot silently shift
+    //what every reader sees.
+    private _rotor = createHashMap;
+
+    //type and direction are named in the config, so nothing downstream assumes rotor 0 is
+    //the main one or that every main turns the same way.
+    _rotor set ["type", (["main", "tail", "propeller", "proprotor"] find (toLower getText (_r >> "type"))) max MAIN];
+    _rotor set ["dir",  [CCW,  CW  ] select (toLower getText (_r >> "direction") == "cw")];
+    _rotor set ["damageRole", getText (_r >> "damageRole")];
+    //Where the rotor sits in the control scheme - declared, not inferred. -1 when not declared.
+    _rotor set ["position", ["front", "rear", "left", "right", "top", "bottom"] find (toLower getText (_r >> "position"))];
+
+    { _rotor set [_x, getNumber (_r >> _x)]; } forEach _numFields;
+    { _rotor set [_x, getArray  (_r >> _x)]; } forEach _arrFields;
+
+    //Never-exceed speed, kts - optional, 180 when not declared; held in m/s
+    _rotor set ["vne", ([180, getNumber (_r >> "vne")] select (isNumber (_r >> "vne"))) * KNOTS_TO_MPS];
+
+    //Authored grids, header row and all - the builder validates them and reports by name.
+    {
+        _rotor set [_x, [getArray (_r >> _x), format ["simple rotor %1 %2", _i - 1, _x]] call bmkhs_fnc_mathBuildInterpGrid];
+    } forEach _gridFields;
+
+    //LCT schedule - tandem only, optional: built only where a rotor declares one. lctStroke is
+    //the actuator's full travel, so lctTime sets its rate.
+    private _lct = getArray (_r >> "lctSchedule");
+    _rotor set ["lctSchedule", []];
+    _rotor set ["lctStroke", 0.0];
+    if (_lct isNotEqualTo []) then {
+        _rotor set ["lctSchedule", [_lct, format ["simple rotor %1 lctSchedule", _i - 1]] call bmkhs_fnc_mathBuildInterpGrid];
+        private _vals = [];
+        { _vals append (_x select [1]) } forEach (_lct select [1]);
+        _rotor set ["lctStroke", (selectMax _vals) - (selectMin _vals)];
+    };
+
+    _rotors pushBack _rotor;
+};
+
+_heli setVariable ["bmkhs_numSimpleRotors", _numSimpleRotors];
+_heli setVariable ["bmkhs_simpleRotors",    _rotors];
+//How the controls reach the rotors - conventional when not declared
+_heli setVariable ["bmkhs_controlScheme",   (["conventional", "tandem", "coaxial", "tiltrotor", "compound"] find (toLower getText (_config >> "controlScheme"))) max CONVENTIONAL];
+//{normal low, normal high, high rotor, maximum}
+_heli setVariable ["bmkhs_nrLimits",        getArray (_config >> "nrLimits")];
+//Drivetrain drag - constant torque, as a fraction of each engine's 100% torque. 0 when not declared
+_heli setVariable ["bmkhs_drivetrainDrag",  getNumber (_config >> "drivetrainDrag")];
+
+//Live state - seeded because the torque filter and the transmission read these before
+//anything has written them.
+_heli setVariable ["bmkhs_reqEngTorque",   [0.0, 0.0]];
+_heli setVariable ["bmkhs_rtrThrust",      [0.0, 0.0]];
+_heli setVariable ["bmkhs_rtrMoi",         [0.0, 0.0]];
+_heli setVariable ["bmkhs_rtrAzimuth",     _rotors apply { 0.0 }];
+_heli setVariable ["bmkhs_rtrImbalance",   _rotors apply { 0.0 }];
+//Per main rotor blade: [failure mode, track error]
+_heli setVariable ["bmkhs_bladeState",     _rotors apply {
+    private _blades = [];
+    if ((_x get "type") == MAIN) then {
+        for "_b" from 1 to (_x get "numBlades") do { _blades pushBack [0, 0.0] };
+    };
+    _blades
+}];
