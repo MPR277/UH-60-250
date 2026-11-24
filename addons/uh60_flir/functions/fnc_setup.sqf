@@ -108,6 +108,20 @@ _id = ["cameraView", {
 
   if !(vtx_uh60_flir_playerIsPilot && {vtx_uh60_flir_controllable}) exitWith {};
   if (_newView == "GUNNER") then {
+    // Undo the engine restoring the pilot's own stale aim (see fnc_perFrame).
+    // Free camera only: locks are already re-asserted every frame by
+    // fnc_handleSlew. Applied now and again next frame, in case the engine
+    // re-applies its aim on the first frame rendered in the view
+    if (!(vtx_uh60_flir_pilotCameraTarget param [0, false]) && {!isNil "vtx_uh60_flir_lastOutOfViewDir"}) then {
+      private _restore = {
+        params ["_dir"];
+        if (cameraView == "GUNNER" && {!(vtx_uh60_flir_pilotCameraTarget param [0, false])}) then {
+          hct_vehicle setPilotCameraDirection _dir;
+        };
+      };
+      [vtx_uh60_flir_lastOutOfViewDir] call _restore;
+      [_restore, [vtx_uh60_flir_lastOutOfViewDir]] call CBA_fnc_execNextFrame;
+    };
     //15 cutRsc ["vtx_uh60_flir_crossHair", "PLAIN"];
     //"filmGrain" ppEffectAdjust [0.5, 2, 1, 1, 1];
     //"filmGrain" ppEffectCommit 0;

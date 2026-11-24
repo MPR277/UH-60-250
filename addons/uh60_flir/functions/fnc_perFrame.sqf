@@ -8,6 +8,15 @@
 params ["_vehicle", "_frameTime"];
 
 private _inFullScreenCam = (vtx_uh60_flir_isInScriptedCamera || cameraView == "GUNNER");
+
+// The pilot's fullscreen is the ENGINE's pilot-camera view, which keeps its own
+// aim and restores it on entry - discarding every move the copilot synced in
+// meanwhile, so the camera snapped back to where the pilot last left it. Track
+// the live aim while out of that view; the cameraView handler in fnc_setup puts
+// it back on entry
+if (cameraView != "GUNNER") then {
+  vtx_uh60_flir_lastOutOfViewDir = getPilotCameraDirection _vehicle;
+};
 if (
     _inFullScreenCam &&
     (_vehicle getHitPointDamage "FlirHit") > 0.5
