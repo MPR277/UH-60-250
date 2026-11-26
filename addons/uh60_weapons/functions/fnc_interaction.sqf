@@ -40,9 +40,7 @@ private _stationAssign = {
 		case "ROB": {4};
 		default {-1};
 	};
-	// The DAP/MH-60S only have 2 stations since the MLASS rack was removed (#631) -
-	// the outboard buttons have no pylon behind them
-	if (_pylon == -1 || {_pylon > count getAllPylonsInfo _vehicle}) exitWith {};
+	if (_pylon == -1) exitWith {};
 	private _turret = [[0], [-1]] select (_targetOwner == "pilot");
   (getAllPylonsInfo _vehicle) # (_pylon - 1) params ["", "", "_currentTurret", "_magazine", "_ammo"];
   if (_turret isEqualTo [-1]) then {_turret = []};
