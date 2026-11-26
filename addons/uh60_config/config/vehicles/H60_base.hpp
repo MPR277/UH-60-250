@@ -257,8 +257,8 @@ class vtx_H60_base: Heli_Transport_01_base_F {
     class TransportWeapons{};
     radarType = 4;
 
-    weapons[]={"CMFlareLauncher"};
-    magazines[]={"60Rnd_CMFlareMagazine"};
+    weapons[]={"vtx_CMFlareLauncher"};
+    magazines[]={"vtx_160Rnd_CMFlareMagazine"};
 
     class Damage
     {

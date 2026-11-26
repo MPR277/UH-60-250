@@ -1,5 +1,10 @@
 class cfgMagazines {
   class VehicleMagazine;
+  class 60Rnd_CMFlareMagazine;
+  // 160 flares for the H-60 (vanilla tops out at 60/120). Used by vtx_CMFlareLauncher
+  class vtx_160Rnd_CMFlareMagazine: 60Rnd_CMFlareMagazine {
+    count = 160;
+  };
   class PylonRack_4Rnd_ACE_Hellfire_AGM114K;
   class PylonRack_4Rnd_ACE_Hellfire_AGM114N;
   class VTX_4Rnd_ACE_Hellfire_AGM114K: PylonRack_4Rnd_ACE_Hellfire_AGM114K { // 4x Launcher Support Rack

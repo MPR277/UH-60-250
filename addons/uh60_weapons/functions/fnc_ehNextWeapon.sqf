@@ -20,7 +20,7 @@ vtx_uh60_weapons_isKeyUp = !_isKeyDown;
 
 private _currentWeapon = currentWeapon _vehicle;
 
-private _weapons = weapons _vehicle - ["CMFlareLauncher", "Laserdesignator_pilotCamera"];
+private _weapons = weapons _vehicle - ["CMFlareLauncher", "vtx_CMFlareLauncher", "Laserdesignator_pilotCamera"];
 private _currentWeaponIndex = _weapons find _currentWeapon;
 private _nextWeaponIndex = _currentWeaponIndex + 1;
 if (_nextWeaponIndex == count _weapons) then {
