@@ -1,12 +1,12 @@
-name = "H-60 pack - Peña Version";
+name = "H-60 pack - 250 Version";
 picture = "logo_vtx_ca.paa";
 actionName = "Guide";
 action = "https://uh-60m.gitbook.io/workspace/guides/getting-started";
-description = "H-60 pack - Stable Version";
+description = "H-60 pack - 250 Version";
 logo = "logo_vtx_ca.paa";
 logoOver = "logo_vtx_ca.paa";
-tooltip = "H-60 pack - Stable Version";
+tooltip = "H-60 pack - 250 Version";
 tooltipOwned = "H-60 pack - Stable Version Owned";
-overview = "H-60 pack - Stable Version";
+overview = "H-60 pack - 250 Version";
 author = "Project Hatchet Studios";
 overviewPicture = "logo_vtx_ca.paa";
