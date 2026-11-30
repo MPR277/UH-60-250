@@ -1,4 +1,11 @@
 class cfgWeapons {
+    // CMFlareLauncher only accepts the magazines it lists, so the 160-round magazine
+    // needs its own launcher. The vanilla 60/120 magazines stay accepted so missions
+    // and Zeus that add those still work
+    class CMFlareLauncher;
+    class vtx_CMFlareLauncher: CMFlareLauncher {
+      magazines[] = {"vtx_160Rnd_CMFlareMagazine", "60Rnd_CMFlareMagazine", "120Rnd_CMFlareMagazine"};
+    };
     class ace_hellfire_launcher;
     class ace_hellfire_launcher_L;
     class ace_hellfire_launcher_N;

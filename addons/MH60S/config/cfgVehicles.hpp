@@ -35,8 +35,8 @@ class CfgVehicles {
     }; // Heli_Transport_01_base_F
     class vtx_MH60S_Pylons_GAU21L: vtx_H60_base {
         class pilotCamera: vtx_templateFLIR {};
-        weapons[]={"CMFlareLauncher", "Laserdesignator_pilotcamera"};
-        magazines[]={"60Rnd_CMFlareMagazine", "Laserbatteries"};
+        weapons[]={"vtx_CMFlareLauncher", "Laserdesignator_pilotcamera"};
+        magazines[]={"vtx_160Rnd_CMFlareMagazine", "Laserbatteries"};
         driverWeaponsInfoType = "Rsc_vtx_MELB_Turret_UnitInfo";
         memoryPointDriverOptics = "pilotcamera_flir_pos";
         displayName = "MH-60S Knighthawk - Pylons, GAU-21(L)";
@@ -75,8 +75,8 @@ class CfgVehicles {
     }; // vtx_MH60S_Pylons_GAU21L
     class vtx_MH60S_GAU21L: vtx_H60_base {
         class pilotCamera: vtx_templateFLIR {};
-        weapons[]={"CMFlareLauncher", "Laserdesignator_pilotcamera"};
-        magazines[]={"60Rnd_CMFlareMagazine", "Laserbatteries"};
+        weapons[]={"vtx_CMFlareLauncher", "Laserdesignator_pilotcamera"};
+        magazines[]={"vtx_160Rnd_CMFlareMagazine", "Laserbatteries"};
         driverWeaponsInfoType = "Rsc_vtx_MELB_Turret_UnitInfo";
         memoryPointDriverOptics = "pilotcamera_flir_pos";
         displayName = "MH-60S Knighthawk - GAU-21(L)";
@@ -110,8 +110,8 @@ class CfgVehicles {
     }; // vtx_MH60S_GAU21L
     class vtx_MH60S_Pylons: vtx_H60_base {
         class pilotCamera: vtx_templateFLIR {};
-        weapons[]={"CMFlareLauncher", "Laserdesignator_pilotcamera"};
-        magazines[]={"60Rnd_CMFlareMagazine", "Laserbatteries"};
+        weapons[]={"vtx_CMFlareLauncher", "Laserdesignator_pilotcamera"};
+        magazines[]={"vtx_160Rnd_CMFlareMagazine", "Laserbatteries"};
         driverWeaponsInfoType = "Rsc_vtx_MELB_Turret_UnitInfo";
         memoryPointDriverOptics = "pilotcamera_flir_pos";
         displayName = "MH-60S Knighthawk - Pylons";
@@ -146,8 +146,8 @@ class CfgVehicles {
     }; // vtx_MH60S_Pylons_GAU21L
     class vtx_MH60S: vtx_H60_base {
         class pilotCamera: vtx_templateFLIR {};
-        weapons[]={"CMFlareLauncher", "Laserdesignator_pilotcamera"};
-        magazines[]={"60Rnd_CMFlareMagazine", "Laserbatteries"};
+        weapons[]={"vtx_CMFlareLauncher", "Laserdesignator_pilotcamera"};
+        magazines[]={"vtx_160Rnd_CMFlareMagazine", "Laserbatteries"};
         driverWeaponsInfoType = "Rsc_vtx_MELB_Turret_UnitInfo";
         memoryPointDriverOptics = "pilotcamera_flir_pos";
         displayName = "MH-60S Knighthawk";

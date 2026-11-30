@@ -18,11 +18,14 @@ ADVISORY("WOW",(isTouchingGround (_this # 0)))
 ADVISORY("BOOST PUMP 1 ON",((_this # 0) animationPhase "Switch_fuelboostpump1" == 0))
 ADVISORY("BOOST PUMP 2 ON",((_this # 0) animationPhase "Switch_fuelboostpump2" == 0))
 
-if ((_this # 0) magazineTurretAmmo ["60Rnd_CMFlareMagazine",[-1]] < 30 && (_this # 0) magazineTurretAmmo ["60Rnd_CMFlareMagazine",[-1]] > 0) then {
-    [_vehicle, "FLARE LOW", {((_this # 0) magazineTurretAmmo ["60Rnd_CMFlareMagazine",[-1]] < 30 && (_this # 0) magazineTurretAmmo ["60Rnd_CMFlareMagazine",[-1]] > 0)}, false, true] call vtx_uh60_cas_fnc_registerCautionAdvisory;
+// Pilot's flares, whichever flare magazine is loaded (vtx_160Rnd, or a vanilla
+// 60/120 a mission added) - the most rounds in any one of them
+#define FLARES(VEH) (selectMax ([0] + ((magazinesAllTurrets (VEH)) select {((_x # 1) isEqualTo [-1]) && {"cmflare" in toLowerANSI (_x # 0)}} apply {_x # 2})))
+if (FLARES(_this # 0) < 30 && FLARES(_this # 0) > 0) then {
+    [_vehicle, "FLARE LOW", {FLARES(_this # 0) < 30 && FLARES(_this # 0) > 0}, false, true] call vtx_uh60_cas_fnc_registerCautionAdvisory;
 };
-if ((_this # 0) magazineTurretAmmo ["60Rnd_CMFlareMagazine",[-1]] == 0) then {
-    [_vehicle, "FLARE OUT", {((_this # 0) magazineTurretAmmo ["60Rnd_CMFlareMagazine",[-1]] == 0)}, false, true] call vtx_uh60_cas_fnc_registerCautionAdvisory;
+if (FLARES(_this # 0) == 0) then {
+    [_vehicle, "FLARE OUT", {FLARES(_this # 0) == 0}, false, true] call vtx_uh60_cas_fnc_registerCautionAdvisory;
 };
 
 ADVISORY("LANDING LIGHT ON",(vtx_uh60_misc_landingLightOn))

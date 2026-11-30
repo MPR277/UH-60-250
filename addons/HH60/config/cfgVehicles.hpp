@@ -100,8 +100,8 @@ class CfgVehicles {
     memoryPointCM[] = {"flare_launcher1","flare_launcher2","flare_launcher_3","flare_launcher_4"};
     memoryPointCMDir[] = {"flare_launcher1_dir","flare_launcher2_dir","flare_launcher_3_dir","flare_launcher_4_dir"};
     class pilotCamera: vtx_templateFLIR {};
-    weapons[]={"CMFlareLauncher", "Laserdesignator_pilotcamera"};
-    magazines[]={"60Rnd_CMFlareMagazine", "Laserbatteries"};
+    weapons[]={"vtx_CMFlareLauncher", "Laserdesignator_pilotcamera"};
+    magazines[]={"vtx_160Rnd_CMFlareMagazine", "Laserbatteries"};
     driverWeaponsInfoType = "Rsc_vtx_MELB_Turret_UnitInfo";
     class Turrets: Turrets {
 #define COPILOT_MOUNT_NVGHUD
