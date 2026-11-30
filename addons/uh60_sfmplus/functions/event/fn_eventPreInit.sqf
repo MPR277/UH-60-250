@@ -11,6 +11,14 @@ vtx_uh60_sfmPlusKeyboardOnly = true;
 	0
 ] call CBA_fnc_addSetting;
 [
+	"vtx_uh60_sfmplus_overtorqueEnabled",
+	"CHECKBOX",
+	["Enable overtorque lift loss", "When enabled, flying past the engine torque limits makes the rotor lose RPM and lift. Disabled by default."],
+	["UH-60M", "Flight model"],
+	[false],
+	1
+] call CBA_fnc_addSetting;
+[
 	"vtx_uh60_sfmPlus_showDamageHints",
 	"CHECKBOX",
 	["Show Engine Over Torque Hints", "Show hints related to overtorquing of the engines."],

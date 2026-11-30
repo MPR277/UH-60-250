@@ -20,6 +20,12 @@ Author:
 ---------------------------------------------------------------------------- */
 params ["_heli", "_deltaTime"];
 
+// Overtorque disabled (CBA setting, default): no warnings, no lift loss. Reset the
+// lift loss so turning the setting off mid-flight gives the rotor RPM back at once
+if (!vtx_uh60_sfmplus_overtorqueEnabled) exitWith {
+    vtx_uh60_sfmplus_liftLossTimer = 0;
+};
+
 private _rtrDmgHitName = "HitHRotor";
 private _timeToMaxDmg  = 30;
 private _dmgPerSec     = 1 / _timeToMaxDmg;
