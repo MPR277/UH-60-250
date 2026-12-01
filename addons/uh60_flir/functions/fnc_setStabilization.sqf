@@ -23,6 +23,9 @@ params [
 
 //if (vtx_uh60_flir_playerIsPilot && {vtx_uh60_flir_isCopilotInGunnerView}) exitWith {false};
 
+// Pilot with a player copilot seated cannot lock/release - the copilot owns the camera
+if (vtx_uh60_flir_pilotControlBlocked) exitWith {false};
+
 private _trackObj = vtx_uh60_flir_pilotCameraTarget param [2, objNull];
 
 private _originPos = hct_vehicle modelToWorldVisualWorld (getPilotCameraPosition hct_vehicle);

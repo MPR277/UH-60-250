@@ -17,6 +17,7 @@
 IS_EITHER_PILOT;
 
 if (!vtx_uh60_flir_controllable) exitWith {};
+if (vtx_uh60_flir_pilotControlBlocked) exitWith {}; // copilot owns the camera
 
 private _currentWaypointIndex = currentWaypoint group player;
 private _waypoints = waypoints group player;

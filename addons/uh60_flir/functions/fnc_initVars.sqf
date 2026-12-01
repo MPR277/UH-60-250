@@ -51,3 +51,5 @@ vtx_uh60_flir_lastSyncTimePilotCamera = 0;
 vtx_uh60_flir_lastSyncTimeAnimation = 0;
 vtx_uh60_flir_pipEffect = [0];
 vtx_uh60_flir_lastOutOfViewDir = nil; // fnc_perFrame: pilot-camera aim while out of the pilot's fullscreen
+vtx_uh60_flir_pilotControlBlocked = false; // fnc_perFrame: player is pilot AND a player copilot is seated - copilot owns the camera
+vtx_uh60_flir_heldDir = nil; // fnc_perFrame: aim the blocked pilot's fullscreen is held at

@@ -41,6 +41,15 @@ if _keySlew then {
     _inputY = inputAction "AimUp" - inputAction "AimDown";
     _mouseSlew = (_inputX != 0 || {_inputY != 0});
 };
+
+// Pilot with a player copilot seated: no slew input at all (fnc_perFrame). The
+// enforcement below still runs, so locks the copilot sets keep holding
+if (vtx_uh60_flir_pilotControlBlocked) then {
+    _keySlew = false;
+    _mouseSlew = false;
+    _inputX = 0;
+    _inputY = 0;
+};
 vtx_uh60_flir_isSlewing = _keySlew || {vtx_uh60_flir_isInScriptedCamera && {_mouseSlew}} || {vtx_uh60_flir_slewAim && {_mouseSlew}} || {_isGunnerView && {_mouseSlew}};
 
 // Deliberate FLIR movement: key slew always counts; mouse only above a small

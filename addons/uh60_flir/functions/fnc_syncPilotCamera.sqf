@@ -45,6 +45,8 @@ if (!isNull _targetObject) then {
 } else {
   hct_vehicle setPilotCameraTarget _target;
 };
+// a blocked pilot's fullscreen is held here (fnc_perFrame) - follow the copilot
+vtx_uh60_flir_heldDir = getPilotCameraDirection hct_vehicle;
 vtx_uh60_flir_pilotCameraTarget = getPilotCameraTarget hct_vehicle;
 if (vtx_uh60_flir_pilotCameraTarget # 0) then {
   vtx_uh60_flir_pilotCameraTarget set [2, _targetObject];

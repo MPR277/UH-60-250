@@ -9,6 +9,12 @@ params ["_vehicle", "_frameTime"];
 
 private _inFullScreenCam = (vtx_uh60_flir_isInScriptedCamera || cameraView == "GUNNER");
 
+// With a player copilot seated, the camera is the copilot's: the pilot still sees
+// it (MFD and fullscreen) but cannot move it. Read fresh every frame so it lifts
+// the moment the copilot seat empties or an AI takes it. Checked by
+// fnc_handleSlew, fnc_setStabilization and the slew-to keys
+vtx_uh60_flir_pilotControlBlocked = (driver _vehicle == player) && {isPlayer (_vehicle turretUnit [0])};
+
 // The pilot's fullscreen is the ENGINE's pilot-camera view, which keeps its own
 // aim and restores it on entry - discarding every move the copilot synced in
 // meanwhile, so the camera snapped back to where the pilot last left it. Track
@@ -63,6 +69,25 @@ if (_bootTime > -1) then {
       rad (0)
     ];
   };
+};
+
+// Blocked pilot in fullscreen: that view is the ENGINE's, which aims with the
+// mouse before any script runs - put the aim back every frame. Free camera only
+// (locks are re-asserted by fnc_handleSlew), and not while something else is
+// legitimately driving it: stow, boot deploy, LST scan. Everywhere else keep
+// the hold point on the live aim; fnc_syncPilotCamera also refreshes it as the
+// copilot's moves arrive
+private _booting = _bootTime > -1 && {(_bootTime + 25) - cba_missionTime > 0};
+if (
+  vtx_uh60_flir_pilotControlBlocked && {cameraView == "GUNNER"}
+  && {!_flirStowed} && {!_booting}
+  && {getUserMFDValue _vehicle select USERMFDV_LST_MODE <= 0}
+  && {!(vtx_uh60_flir_pilotCameraTarget param [0, false])}
+  && {!isNil "vtx_uh60_flir_heldDir"}
+) then {
+  _vehicle setPilotCameraDirection vtx_uh60_flir_heldDir;
+} else {
+  vtx_uh60_flir_heldDir = getPilotCameraDirection _vehicle;
 };
 
 // Skip the camera/overlay updates only when NO FLIR view is on screen.
