@@ -111,8 +111,14 @@ _id = ["cameraView", {
     // Undo the engine restoring the pilot's own stale aim (see fnc_perFrame).
     // Free camera only: locks are already re-asserted every frame by
     // fnc_handleSlew. Applied now and again next frame, in case the engine
-    // re-applies its aim on the first frame rendered in the view
-    if (!(vtx_uh60_flir_pilotCameraTarget param [0, false]) && {!isNil "vtx_uh60_flir_lastOutOfViewDir"}) then {
+    // re-applies its aim on the first frame rendered in the view.
+    // Skipped while a player copilot is seated: then the pilot cannot move the
+    // camera and fnc_perFrame already holds the fullscreen on the copilot's aim
+    if (
+      !vtx_uh60_flir_pilotControlBlocked
+      && {!(vtx_uh60_flir_pilotCameraTarget param [0, false])}
+      && {!isNil "vtx_uh60_flir_lastOutOfViewDir"}
+    ) then {
       private _restore = {
         params ["_dir"];
         if (cameraView == "GUNNER" && {!(vtx_uh60_flir_pilotCameraTarget param [0, false])}) then {
